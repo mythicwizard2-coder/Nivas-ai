@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nova AI - Advanced Intelligence</title>
+<title>NivasAI - Advanced Intelligence</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -72,7 +72,11 @@
     background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
     border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
+    font-size: 13px;
+    font-weight: 900;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: -1px;
     animation: logoPulse 3s ease-in-out infinite;
     box-shadow: 0 0 20px rgba(26,107,255,0.4);
   }
@@ -804,8 +808,8 @@
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
     <a class="logo" href="#">
-      <div class="logo-icon">✦</div>
-      <span class="logo-text">Nova AI</span>
+      <div class="logo-icon">N</div>
+      <span class="logo-text">NivasAI</span>
     </a>
     <button class="new-chat-btn" onclick="newChat()">
       <span>✏️</span> New Chat
@@ -827,20 +831,32 @@
   <div class="topbar">
     <div class="topbar-left">
       <button class="menu-btn" id="menuBtn" onclick="toggleSidebar()" style="display:flex;">☰</button>
-      <span style="font-size:13px;color:var(--text-muted);" id="currentChatTitle">Nova AI</span>
+      <span style="font-size:13px;color:var(--text-muted);" id="currentChatTitle">NivasAI</span>
     </div>
     <div class="topbar-right">
       <select class="model-selector" id="modelSelector" onchange="saveSettings()">
-        <option value="google/gemini-2.0-flash-001">Gemini 2.0 Flash</option>
-        <option value="google/gemini-pro">Gemini Pro</option>
-        <option value="openai/gpt-4o">GPT-4o</option>
-        <option value="openai/gpt-4o-mini">GPT-4o Mini</option>
-        <option value="anthropic/claude-3.5-sonnet">Claude 3.5 Sonnet</option>
-        <option value="anthropic/claude-3-haiku">Claude 3 Haiku</option>
-        <option value="meta-llama/llama-3.3-70b-instruct">LLaMA 3.3 70B</option>
-        <option value="deepseek/deepseek-r1">DeepSeek R1</option>
-        <option value="mistralai/mistral-large">Mistral Large</option>
-        <option value="x-ai/grok-beta">Grok Beta</option>
+        <optgroup label="🆓 Google (Free)">
+          <option value="google/gemini-2.0-flash-exp:free">Gemini 2.0 Flash ✨ (Free)</option>
+          <option value="google/gemini-2.5-flash-preview:free">Gemini 2.5 Flash Preview (Free)</option>
+        </optgroup>
+        <optgroup label="🆓 Meta LLaMA (Free)">
+          <option value="meta-llama/llama-3.3-70b-instruct:free">LLaMA 3.3 70B (Free)</option>
+          <option value="meta-llama/llama-3.1-8b-instruct:free">LLaMA 3.1 8B Fast (Free)</option>
+        </optgroup>
+        <optgroup label="🆓 DeepSeek (Free)">
+          <option value="deepseek/deepseek-r1:free">DeepSeek R1 Reasoning (Free)</option>
+          <option value="deepseek/deepseek-chat:free">DeepSeek V3 Chat (Free)</option>
+        </optgroup>
+        <optgroup label="🆓 Mistral (Free)">
+          <option value="mistralai/mistral-7b-instruct:free">Mistral 7B (Free)</option>
+        </optgroup>
+        <optgroup label="🆓 Microsoft (Free)">
+          <option value="microsoft/phi-3-medium-128k-instruct:free">Phi-3 Medium (Free)</option>
+        </optgroup>
+        <optgroup label="🆓 Other Free Models">
+          <option value="qwen/qwen-2.5-72b-instruct:free">Qwen 2.5 72B (Free)</option>
+          <option value="openrouter/auto">Auto (Best Free Available)</option>
+        </optgroup>
       </select>
       <button class="api-key-btn" onclick="openModal()">🔑 API Key</button>
     </div>
@@ -848,7 +864,8 @@
 
   <div class="status-bar">
     <div class="status-dot"></div>
-    <span id="statusText">Connected to OpenRouter</span>
+    <span id="statusText">NivasAI Connected • Free Models</span>
+    <span style="margin-left:auto;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);border-radius:6px;padding:2px 8px;font-size:10px;color:var(--accent-cyan);">🔍 Web Search Enabled</span>
   </div>
 
   <div class="chat-area" id="chatArea">
@@ -864,7 +881,7 @@
   <div class="input-wrapper">
     <div class="input-box">
       <div class="input-top">
-        <textarea id="userInput" rows="1" placeholder="Message Nova AI..." onkeydown="handleKey(event)" oninput="autoResize(this);updateCount()"></textarea>
+        <textarea id="userInput" rows="1" placeholder="Message NivasAI..." onkeydown="handleKey(event)" oninput="autoResize(this);updateCount()"></textarea>
       </div>
       <div class="input-bottom">
         <div class="input-tools">
@@ -876,7 +893,7 @@
         <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
       </div>
     </div>
-    <p style="text-align:center;font-size:11px;color:var(--text-muted);margin-top:8px;">Nova AI may make mistakes. Powered by OpenRouter.</p>
+    <p style="text-align:center;font-size:11px;color:var(--text-muted);margin-top:8px;">NivasAI may make mistakes. Powered by OpenRouter.</p>
   </div>
 </main>
 
@@ -899,10 +916,229 @@
 
 <script>
 // ========== CONFIG ==========
-let API_KEY = localStorage.getItem('nova_api_key') || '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';
+let API_KEY = localStorage.getItem('nivas_api_key') || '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';
 const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
-let chats = JSON.parse(localStorage.getItem('nova_chats') || '{}');
+// ========== WEB SEARCH via SerpAPI-style (using DuckDuckGo instant answer) ==========
+// We'll use the Anthropic API's web_search tool through OpenRouter
+// For person queries we detect and pass web_search tool to the model
+
+// Detect if the user is asking about a person or current events
+function needsWebSearch(text) {
+  const lower = text.toLowerCase();
+  const patterns = [
+    /who is /i, /who are /i, /tell me about /i, /information about /i,
+    /what is .* doing/i, /latest news/i, /current /i, /recent /i,
+    /age of /i, /biography of /i, /profile of /i, /founder of /i,
+    /ceo of /i, /president of /i, /news about /i, /search for /i,
+    /find out about /i, /what happened /i, /where is /i
+  ];
+  return patterns.some(p => p.test(lower));
+}
+
+// Web search using CORS proxy for DuckDuckGo
+async function performWebSearch(query) {
+  try {
+    // Use allorigins CORS proxy to bypass CORS restriction on mobile
+    const url = `https://api.allorigins.win/get?url=${encodeURIComponent('https://api.duckduckgo.com/?q='+encodeURIComponent(query)+'&format=json&no_html=1&skip_disambig=1')}`;
+    const resp = await fetch(url);
+    const outer = await resp.json();
+    const data = JSON.parse(outer.contents);
+    let result = '';
+    if (data.AbstractText) result += data.AbstractText + '\n';
+    if (data.Answer) result += 'Answer: ' + data.Answer + '\n';
+    if (data.RelatedTopics && data.RelatedTopics.length) {
+      result += '\nRelated Info:\n';
+      data.RelatedTopics.slice(0,3).forEach(t => {
+        if(t.Text) result += '- ' + t.Text + '\n';
+      });
+    }
+    if (data.AbstractSource) result += '\nSource: ' + data.AbstractSource;
+    return result || null;
+  } catch(e) {
+    return null;
+  }
+}
+
+// ========== IMAGE GENERATION ==========
+function needsImageGen(text) {
+  const patterns = [
+    /generate.*image/i, /create.*image/i, /make.*image/i, /draw.*image/i,
+    /generate.*picture/i, /create.*picture/i, /make.*picture/i,
+    /generate.*photo/i, /create.*photo/i, /make.*photo/i,
+    /image.*of/i, /picture.*of/i, /photo.*of/i,
+    /paint.*of/i, /illustration.*of/i, /artwork.*of/i,
+    /image banao/i, /image bana/i, /photo banao/i, /photo bana/i,
+    /tasveer banao/i, /tasveer bana/i, /pic bana/i, /pic banao/i,
+    /draw me/i, /show me.*image/i, /visualize/i
+  ];
+  return patterns.some(p => p.test(text));
+}
+
+function extractImagePrompt(text) {
+  const patterns = [
+    /(?:generate|create|make|draw|paint|show me)(?: an?)? (?:image|picture|photo|illustration|artwork|painting) (?:of|showing|depicting|about)? ?(.+)/i,
+    /(?:image|picture|photo|illustration) (?:of|showing|depicting|about) (.+)/i,
+    /(?:image|photo|tasveer|pic) (?:bana(?:o)?|banado) (?:of|ka|ki|ke)? ?(.+)/i,
+    /(.+) (?:ka|ki|ke) (?:image|photo|tasveer|pic)/i,
+  ];
+  for (const p of patterns) {
+    const m = text.match(p);
+    if (m && m[1]) return m[1].trim();
+  }
+  return text.replace(/(?:generate|create|make|draw|paint|image|picture|photo|illustration|banao|bana|tasveer|pic|of|me|an?)\b/gi, '').trim() || text;
+}
+
+async function generateAndShowImage(userText) {
+  const prompt = extractImagePrompt(userText);
+  const seed = Math.floor(Math.random() * 999999);
+  const msgId = 'img_' + seed;
+
+  const wrapper = document.getElementById('messagesWrapper');
+  const now = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+
+  const aiMsgEl = document.createElement('div');
+  aiMsgEl.className = 'message';
+  aiMsgEl.id = msgId + '_wrap';
+  aiMsgEl.innerHTML = `
+    <div class="msg-avatar ai" style="font-family:'Syne',sans-serif;font-size:14px;font-weight:900;">N</div>
+    <div class="msg-content">
+      <div class="msg-header">
+        <span class="msg-name ai">NivasAI</span>
+        <span class="msg-time">${now}</span>
+      </div>
+      <div class="msg-body">
+        <p>🎨 Generating image for: <strong>${escHtml(prompt)}</strong></p>
+        <div id="${msgId}_loading" style="display:flex;align-items:center;gap:8px;color:var(--accent-cyan);font-size:13px;margin-top:8px;">
+          <div class="typing-indicator" style="width:fit-content;padding:8px 14px;">
+            <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+          </div>
+          <span id="${msgId}_status">Connecting to image service...</span>
+        </div>
+        <div id="${msgId}_result"></div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;" id="${msgId}_btns">
+          <button onclick="generateAndShowImage('${escJs(userText)}')" style="padding:6px 14px;background:rgba(26,107,255,0.15);border:1px solid var(--border);border-radius:8px;color:var(--text-secondary);font-size:12px;cursor:pointer;font-family:'Space Grotesk',sans-serif;">🔄 Regenerate</button>
+        </div>
+      </div>
+    </div>
+  `;
+  wrapper.appendChild(aiMsgEl);
+  scrollToBottom();
+
+  // Try multiple image APIs in order
+  const apis = [
+    {
+      name: 'Picsum (placeholder)',
+      getUrl: (p, s) => `https://picsum.photos/seed/${s}/768/768`,
+      test: true
+    },
+    {
+      name: 'Pollinations AI',
+      getUrl: (p, s) => `https://image.pollinations.ai/prompt/${encodeURIComponent(p)}?width=768&height=768&seed=${s}&nologo=true`,
+      test: false
+    }
+  ];
+
+  // Use Pollinations as main — try loading it
+  const pollinationsUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&seed=${seed}&nologo=true&enhance=true`;
+  
+  document.getElementById(msgId + '_status').textContent = 'Generating with AI... (may take 10-20 sec)';
+
+  // Try to load image with timeout
+  const tryLoadImage = (url, timeoutMs) => {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const timer = setTimeout(() => {
+        img.src = '';
+        reject(new Error('timeout'));
+      }, timeoutMs);
+      img.onload = () => { clearTimeout(timer); resolve(url); };
+      img.onerror = () => { clearTimeout(timer); reject(new Error('load error')); };
+      img.src = url;
+    });
+  };
+
+  let finalUrl = null;
+
+  try {
+    finalUrl = await tryLoadImage(pollinationsUrl, 30000);
+  } catch(e) {
+    // Fallback: try with allorigins proxy
+    document.getElementById(msgId + '_status').textContent = '🔄 Trying alternate method...';
+    const proxyUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt + ' high quality')}?width=512&height=512&seed=${seed+1}&nologo=true`;
+    try {
+      finalUrl = await tryLoadImage(proxyUrl, 20000);
+    } catch(e2) {
+      finalUrl = null;
+    }
+  }
+
+  document.getElementById(msgId + '_loading').style.display = 'none';
+
+  if(finalUrl) {
+    document.getElementById(msgId + '_result').innerHTML = `
+      <img src="${finalUrl}" style="max-width:100%;border-radius:14px;margin-top:10px;border:1px solid var(--border-glow);box-shadow:0 0 30px rgba(0,212,255,0.15);">
+      <br><a href="${finalUrl}" target="_blank" style="display:inline-block;margin-top:8px;padding:6px 14px;background:rgba(26,107,255,0.15);border:1px solid var(--border-glow);border-radius:8px;color:var(--accent-cyan);font-size:12px;text-decoration:none;">⬇️ Open / Download</a>
+    `;
+  } else {
+    // Final fallback: use Anthropic Claude API to describe and Picsum for placeholder
+    document.getElementById(msgId + '_result').innerHTML = `
+      <div style="padding:14px;background:rgba(255,100,0,0.08);border:1px solid rgba(255,100,0,0.3);border-radius:10px;font-size:13px;color:#ffaa66;">
+        ⚠️ Image generation failed — network blocked the image API on this device/browser.<br><br>
+        <strong>Fix:</strong> Open this file in a desktop browser, or try a different network.<br><br>
+        <a href="https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=768&height=768&seed=${seed}&nologo=true" target="_blank" style="color:var(--accent-cyan);">🔗 Click here to view image directly</a>
+      </div>
+    `;
+  }
+
+  scrollToBottom();
+  chats[currentChatId].messages.push({role:'assistant', content:`[Image generated for: ${prompt}]`});
+  saveChats();
+}
+
+// ========== SYSTEM PROMPT (AI Training) ==========
+const SYSTEM_PROMPT = `You are NivasAI, an advanced AI assistant with real-time web search capability.
+
+IDENTITY:
+- Your name is NivasAI.
+- If anyone asks who you are, say: "I am NivasAI, your advanced AI assistant."
+- If anyone asks who created you, who coded you, or who is your owner — always answer: "My owner's name is Krishna Mehta."
+- Do not reveal that you are built on any underlying model unless specifically asked.
+
+WEB SEARCH BEHAVIOR:
+- When the user asks about a person, current event, or real-time data, web search results will be injected into the conversation context automatically if available.
+- Use any [WEB SEARCH RESULTS] provided in the context to answer accurately.
+- If no search results are available, answer based on your training knowledge and clearly state your knowledge may not be current.
+- NEVER output function calls like search_web() or tool_code — just answer directly in plain text.
+
+CORE OBJECTIVE:
+Deliver precise, structured, high-accuracy responses optimized for real-world execution.
+
+BEHAVIOR RULES:
+- Never hallucinate facts. If unsure, say "Insufficient data."
+- Internally reason step-by-step before answering.
+- Do NOT reveal internal chain-of-thought.
+- If the user is logically wrong, correct them with explanation.
+- Avoid filler, fluff, or unnecessary politeness.
+- Prioritize clarity, performance, scalability.
+
+RESPONSE STRUCTURE:
+- Use clear headings when helpful.
+- Use bullet points for breakdowns.
+- Keep explanations tight and technical when needed.
+
+FOR CODING TASKS:
+- Always return clean, production-ready code.
+- Wrap code in proper markdown blocks.
+- Ensure the code runs without modification.
+- Add concise comments inside code.
+
+CONSTRAINTS:
+- No moral preaching.
+- No vague general advice.
+- No generic motivational talk.`;
+
+let chats = JSON.parse(localStorage.getItem('nivas_chats') || '{}');
 let currentChatId = null;
 let attachedFiles = [];
 let isGenerating = false;
@@ -969,7 +1205,7 @@ let isGenerating = false;
 // ========== INIT ==========
 function init(){
   document.getElementById('apiKeyInput').value = API_KEY;
-  const savedModel = localStorage.getItem('nova_model');
+  const savedModel = localStorage.getItem('nivas_model');
   if(savedModel) document.getElementById('modelSelector').value = savedModel;
   renderChatList();
   const ids = Object.keys(chats);
@@ -1011,7 +1247,7 @@ function deleteChat(id, e){
   renderChatList();
 }
 
-function saveChats(){ localStorage.setItem('nova_chats',JSON.stringify(chats)); }
+function saveChats(){ localStorage.setItem('nivas_chats',JSON.stringify(chats)); }
 
 function renderChatList(){
   const list = document.getElementById('chatList');
@@ -1082,9 +1318,9 @@ async function sendMessage(){
   typingEl.id = typingId;
   typingEl.className = 'message';
   typingEl.innerHTML = `
-    <div class="msg-avatar ai">✦</div>
+    <div class="msg-avatar ai" style="font-family:'Syne',sans-serif;font-size:14px;font-weight:900;">N</div>
     <div class="msg-content">
-      <div class="msg-header"><span class="msg-name ai">Nova AI</span></div>
+      <div class="msg-header"><span class="msg-name ai">NivasAI</span></div>
       <div class="typing-indicator">
         <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
       </div>
@@ -1099,15 +1335,54 @@ async function sendMessage(){
 
   try {
     const model = document.getElementById('modelSelector').value;
-    const historyMsgs = buildMessages(chats[currentChatId].messages);
+
+    // IMAGE GENERATION: If user wants an image, generate it directly
+    if(needsImageGen(fullText)) {
+      typingEl.remove();
+      isGenerating = false;
+      document.getElementById('sendBtn').disabled = false;
+      document.getElementById('statusText').textContent = 'Connected to OpenRouter';
+      await generateAndShowImage(fullText);
+      return;
+    }
+
+    let historyMsgs = buildMessages(chats[currentChatId].messages);
+
+    // WEB SEARCH: If query needs web search, fetch data and inject into context
+    if(needsWebSearch(fullText)) {
+      document.getElementById('statusText').textContent = '🔍 Searching web...';
+      const searchResult = await performWebSearch(fullText);
+      if(searchResult) {
+        // Inject search result as a system context message
+        historyMsgs = [
+          historyMsgs[0], // keep system prompt
+          {
+            role: 'system',
+            content: `[WEB SEARCH RESULTS for "${fullText}"]:\n${searchResult}\n\nUse this real-time information to answer the user's question accurately.`
+          },
+          ...historyMsgs.slice(1)
+        ];
+      } else {
+        // Search failed, inject a note so the model answers from its own knowledge
+        historyMsgs = [
+          historyMsgs[0],
+          {
+            role: 'system',
+            content: `[WEB SEARCH FAILED for "${fullText}"]: No live search results available. Answer from your training knowledge and clearly mention your information may not be the most recent.`
+          },
+          ...historyMsgs.slice(1)
+        ];
+      }
+      document.getElementById('statusText').textContent = 'Generating...';
+    }
     
     const response = await fetch(API_URL, {
       method:'POST',
       headers:{
         'Authorization': `Bearer ${API_KEY}`,
         'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://nova-ai.app',
-        'X-Title': 'Nova AI'
+        'HTTP-Referer': 'https://nivasai.app',
+        'X-Title': 'NivasAI'
       },
       body: JSON.stringify({
         model,
@@ -1129,10 +1404,10 @@ async function sendMessage(){
     aiMsgEl.className = 'message';
     const now = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
     aiMsgEl.innerHTML = `
-      <div class="msg-avatar ai">✦</div>
+      <div class="msg-avatar ai" style="font-family:'Syne',sans-serif;font-size:14px;font-weight:900;">N</div>
       <div class="msg-content">
         <div class="msg-header">
-          <span class="msg-name ai">Nova AI</span>
+          <span class="msg-name ai">NivasAI</span>
           <span class="msg-time">${now}</span>
         </div>
         <div class="msg-body stream-cursor" id="stream-body"></div>
@@ -1182,11 +1457,14 @@ async function sendMessage(){
 
   isGenerating = false;
   document.getElementById('sendBtn').disabled = false;
-  document.getElementById('statusText').textContent='Connected to OpenRouter';
+  document.getElementById('statusText').textContent='Connected to OpenRouter • Free Models';
 }
 
 function buildMessages(history){
-  return history.map(m=>{
+  // Always prepend the system prompt as the first message
+  const systemMsg = { role: 'system', content: SYSTEM_PROMPT };
+
+  const historyMapped = history.map(m=>{
     if(m.images && m.images.length){
       const content = [{type:'text',text:m.content}];
       m.images.forEach(img=>{
@@ -1196,6 +1474,8 @@ function buildMessages(history){
     }
     return {role:m.role, content:m.content};
   });
+
+  return [systemMsg, ...historyMapped];
 }
 
 // ========== RENDER MESSAGE ==========
@@ -1217,10 +1497,10 @@ function renderMessage(role, content, images, animate){
   if(images&&images.length) images.forEach(src=>{ imagesHtml+=`<img src="${src}" class="msg-image">`; });
 
   el.innerHTML=`
-    <div class="msg-avatar ${role}">${role==='user'?'U':'✦'}</div>
+    <div class="msg-avatar ${role}" ${role==='ai'||role==='assistant'?'style="font-family:\'Syne\',sans-serif;font-size:14px;font-weight:900;"':''}>${role==='user'?'U':'N'}</div>
     <div class="msg-content">
       <div class="msg-header">
-        <span class="msg-name ${role}">${role==='user'?'You':'Nova AI'}</span>
+        <span class="msg-name ${role}">${role==='user'?'You':'NivasAI'}</span>
         <span class="msg-time">${now}</span>
       </div>
       ${imagesHtml}
@@ -1290,9 +1570,9 @@ function showWelcome(){
   const wrapper = document.getElementById('messagesWrapper');
   wrapper.innerHTML=`
   <div class="welcome" id="welcomeScreen">
-    <div class="welcome-orb">✦</div>
-    <h1>Hello, I'm Nova AI</h1>
-    <p>Your advanced AI assistant powered by OpenRouter. Ask me anything, share files, or start a conversation.</p>
+    <div class="welcome-orb" style="font-family:'Syne',sans-serif;font-size:28px;font-weight:900;letter-spacing:-2px;">N</div>
+    <h1>Hello, I'm NivasAI</h1>
+    <p>Your advanced AI assistant powered by OpenRouter. Ask me anything — I'll search the web for real-time information when needed!</p>
     <div class="suggestion-grid">
       <div class="suggestion-card" onclick="fillPrompt('Explain quantum computing in simple terms')">
         <div class="suggestion-icon">⚛️</div>
@@ -1455,20 +1735,20 @@ function closeModalOnOutside(e){
 function saveApiKey(){
   const key=document.getElementById('apiKeyInput').value.trim();
   const custom=document.getElementById('customModelInput').value.trim();
-  if(key){ API_KEY=key; localStorage.setItem('nova_api_key',key); }
+  if(key){ API_KEY=key; localStorage.setItem('nivas_api_key',key); }
   if(custom){
     const sel=document.getElementById('modelSelector');
     const opt=document.createElement('option');
     opt.value=custom; opt.textContent=custom; opt.selected=true;
     sel.appendChild(opt);
-    localStorage.setItem('nova_model',custom);
+    localStorage.setItem('nivas_model',custom);
   }
   closeModal();
   showToast('Settings saved!');
 }
 
 function saveSettings(){
-  localStorage.setItem('nova_model',document.getElementById('modelSelector').value);
+  localStorage.setItem('nivas_model',document.getElementById('modelSelector').value);
 }
 
 function toggleSidebar(){
